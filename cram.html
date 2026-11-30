@@ -298,7 +298,8 @@ td:first-child{font-weight:700}
       <tr><td>그래프</td><td><code>countplot</code>, <code>jointplot</code></td><td><code>histplot</code>, <code>boxplot</code>, <code>heatmap</code>(상관관계 <code>corr()</code>)</td></tr>
       <tr><td>모델</td><td>DecisionTree, RandomForest</td><td><code>LogisticRegression</code>, XGBoost(<code>XGBClassifier</code>, <code>XGBRegressor</code>)</td></tr>
       <tr><td>딥러닝 마지막 층</td><td>회귀 <code>Dense(1, 'linear')</code></td><td>분류 <code>sigmoid</code>, <code>softmax</code></td></tr>
-      <tr><td>더 드물게</td><td></td><td><code>unique()</code>, <code>map()</code>, <code>groupby()</code>, <code>drop_duplicates()</code>, <code>kdeplot</code>, <code>violinplot</code>, <code>KNeighborsClassifier</code>, <code>f1_score</code>, <code>roc_auc_score</code>, <code>BatchNormalization</code>, <code>ModelCheckpoint</code>, <code>model.evaluate</code></td></tr>
+      <tr><td>평가 · 모델 저장<br><small>한 응시 후기(26년 1회)에 나옴</small></td><td></td><td><code>confusion_matrix</code> → <code>heatmap(annot=True)</code>, <code>classification_report</code>, <code>ModelCheckpoint</code>로 저장 → <code>load_model</code>로 불러와 예측</td></tr>
+      <tr><td>더 드물게</td><td></td><td><code>unique()</code>, <code>map()</code>, <code>groupby()</code>, <code>drop_duplicates()</code>, <code>kdeplot</code>, <code>violinplot</code>, <code>KNeighborsClassifier</code>, <code>f1_score</code>, <code>roc_auc_score</code>, <code>BatchNormalization</code>, <code>model.evaluate</code></td></tr>
     </tbody>
   </table></div>
   <div class="q">

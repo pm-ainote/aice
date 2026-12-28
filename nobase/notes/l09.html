@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>노베이스 AICE Associate 9강 개념 정리 · 데이터 읽고 훑어보기</title>
+<meta name="description" content="노베이스 AICE Associate 9강 데이터 읽고 훑어보기 개념 정리 노트">
+<meta property="og:title" content="노베이스 AICE Associate 9강 개념 정리 · 데이터 읽고 훑어보기">
+<meta property="og:description" content="노베이스 AICE Associate 9강 데이터 읽고 훑어보기 개념 정리 노트">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--link:#2456D6;--xl:#1D6F42;--x:#B45309;--g:#4B5563;--bg:#FBFBF8;--ink:#1A2033;--muted:#59617A;--line:#E1E4EB;--card:#fff;--a:#2F6BFF;--p:#0E9F7A;--m:#7C4DEB}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12151F;--ink:#ECEEF4;--muted:#A3A9BA;--line:#2A3040;--card:#1A1F2C;--xl:#4CC38A;--link:#8AB0FF}}
+:root[data-theme="dark"]{--bg:#12151F;--ink:#ECEEF4;--muted:#A3A9BA;--line:#2A3040;--card:#1A1F2C;--xl:#4CC38A;--link:#8AB0FF}
+a{color:var(--link)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif;line-height:1.6;word-break:keep-all;overflow-wrap:break-word}
+main{max-width:980px;margin:0 auto;padding:48px 16px 80px}
+.bar{display:flex;gap:6px;height:12px;margin-bottom:28px}
+.bar i{border-radius:6px}
+h1{font-size:clamp(30px,6vw,48px);font-weight:900;letter-spacing:-1.5px;line-height:1.15}
+.lead{margin-top:14px;font-size:18px;color:var(--muted)}
+h2{font-size:24px;font-weight:800;margin:48px 0 16px;letter-spacing:-.5px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.step b{display:block;font-size:17px;margin-bottom:6px}
+.step p{font-size:15px;color:var(--muted)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+a.btn{display:inline-block;text-decoration:none;font-weight:700;font-size:15px;padding:10px 16px;border-radius:10px;background:var(--ink);color:var(--bg)}
+a.btn.sub{background:transparent;color:var(--ink);border:1px solid var(--line)}
+a.btn.yt{background:#FF0000;color:#fff}
+a.btn.cards{background:#15152B;color:#F5B942;border:1px solid #F5B942}
+a.btn.xl{background:transparent;color:var(--xl);border:1.5px solid var(--xl)}
+a.btn:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);font-size:15px;vertical-align:middle}
+th{font-size:13px;color:var(--muted);font-weight:700}
+tr:last-child td{border-bottom:0}
+.d{font-weight:900;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;font-weight:800;color:#fff;border-radius:999px;padding:2px 10px;margin-right:6px}
+.soon{color:var(--muted);font-size:14px}
+td a{color:var(--link);font-weight:700;text-decoration:none;margin-right:12px;white-space:nowrap}
+.note{margin-top:48px;font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:20px}
+@media (max-width:640px){th,td{padding:12px 10px}td{overflow-wrap:anywhere}
+/* 휴대폰: 날짜별 표를 한 줄에 하나씩 카드로. 일차·영역 → 주제 → 버튼 두 개 */
+table.days thead{display:none}
+table.days,table.days tbody{display:block}
+table.days tr{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px 10px;padding:16px;border-bottom:1px solid var(--line)}
+table.days tr:last-child{border-bottom:0}
+table.days td{display:block;padding:0;border:0}
+table.days td.d{grid-row:1;white-space:nowrap;font-size:17px}
+table.days td:nth-child(3){grid-row:1;justify-self:start}
+table.days td:nth-child(2),table.days td:nth-child(4){grid-column:1/-1}
+table.days td:nth-child(4){display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+table.days td a{margin:0;padding:8px 12px;border:1px solid var(--line);border-radius:8px;white-space:nowrap;overflow-wrap:normal}
+/* 휴대폰: 공식 샘플 대응표도 카드로. 문항·형식·배우는 날 → 핵심 함수 */
+table.samples thead{display:none}
+table.samples,table.samples tbody{display:block}
+table.samples tr{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:4px 12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+table.samples tr:last-child{border-bottom:0}
+table.samples td{display:block;padding:0;border:0;overflow-wrap:normal}
+table.samples td:nth-child(1){grid-row:1;font-weight:800;white-space:nowrap}table.samples td:nth-child(1)::after{content:"번"}
+table.samples td:nth-child(2){grid-row:1;color:var(--muted);font-size:14px}
+table.samples td:nth-child(4){grid-row:1;white-space:nowrap}
+table.samples td:nth-child(3){grid-column:1/-1;overflow-wrap:break-word}
+/* 휴대폰: 업데이트 기록은 날짜를 위에, 내용을 아래에 */
+table.log thead{display:none}
+table.log,table.log tbody,table.log tr,table.log td{display:block}
+table.log tr{padding:14px 16px;border-bottom:1px solid var(--line)}
+table.log tr:last-child{border-bottom:0}
+table.log td{padding:0;border:0}
+table.log td.d{margin-bottom:4px}}
+
+nav.top{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}nav.top .in{max-width:980px;margin:0 auto;padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}nav.top a{color:var(--ink);text-decoration:none;font-weight:700;font-size:15px}nav.top .brand{font-weight:900;font-size:16px}nav.top .menu{display:flex;flex-wrap:wrap;gap:6px 16px}nav.top .menu a{color:var(--muted)}nav.top .menu a.yt{color:#E00000}nav.top a:hover{text-decoration:underline}
+.course{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:28px}a.card{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 24px;transition:border-color .15s}a.card:hover,a.card:focus-visible{border-color:var(--ink);outline:none}a.card .k{font-size:13px;font-weight:800;letter-spacing:.02em;color:var(--muted)}a.card h2{margin:6px 0 10px;font-size:26px}a.card p{font-size:15px;color:var(--muted)}a.card ul{margin:14px 0 0 18px;font-size:15px}a.card .go{display:inline-block;margin-top:18px;font-weight:800}.badge{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:2px 10px;margin-left:6px;background:#FBE3E8;color:#8C1D40}td .wait{color:var(--muted);font-size:14px}
+:root{--paper:#f3f0e9;--blue:#2948ed;--orange:#f15a35;--lime:#d6ed61;--bg:var(--paper);--ink:#171817;--card:#fbfaf5;--line:#1718172b;--muted:#5d5f58;--link:#2948ed}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141513;--ink:#f3f0e9;--card:#1e201c;--line:#f3f0e930;--muted:#a9aba3;--link:#9fb0ff}h1 .blue,.no,a.card .go{color:#8fa2ff}}body{background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif}main{max-width:1180px;padding:40px 6% 90px}nav.top{background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}nav.top .in{max-width:1180px;padding:0 6%;min-height:64px}nav.top .brand{font-size:17px;font-weight:900;letter-spacing:-.04em}nav.top .brand span{color:var(--blue)}nav.top .menu a{font-size:13px;font-weight:800;color:var(--ink)}nav.top .menu a:hover{color:var(--blue);text-decoration:none}nav.top .menu a.yt{color:var(--orange)}.bar{display:none}.eyebrow{font-size:12px;letter-spacing:.14em;font-weight:900;text-transform:uppercase;margin-top:18px}.eyebrow:before{content:"";display:inline-block;width:24px;height:2px;background:var(--orange);vertical-align:middle;margin-right:10px}h1{font-size:clamp(40px,6.6vw,86px);line-height:1.02;letter-spacing:-.065em;font-weight:900;margin:22px 0 20px}h1 .blue{color:var(--blue)}.lead{font-size:16px;line-height:1.9;color:var(--muted);max-width:620px}h2{font-size:clamp(28px,4vw,46px);letter-spacing:-.06em;line-height:1.05;font-weight:900;margin:72px 0 22px}.no{display:block;font-size:12px;letter-spacing:.14em;font-weight:900;color:var(--blue);margin-bottom:12px}a.btn{border-radius:40px;padding:12px 20px;font-size:14px;font-weight:800;background:var(--ink);color:var(--bg)}a.btn.sub{border:1px solid var(--ink)}a.btn.yt{background:var(--orange);color:#171817}.step{background:var(--card);border:1px solid var(--line);border-radius:0;border-top:3px solid var(--ink)}table{border-radius:0;background:var(--card);border-color:var(--line)}th{color:var(--muted);letter-spacing:.04em}td a{color:var(--link)}.note{border-top:1px solid var(--line)}.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center;min-height:520px}.art{position:relative;height:420px}.art .card{position:absolute;right:2%;top:6%;width:80%;height:84%;background:var(--blue);transform:rotate(5deg);overflow:hidden}.art .card:before,.art .card:after{content:"";position:absolute;border:1px solid #ffffff80;border-radius:50%}.art .card:before{width:260px;height:260px;left:12%;top:18%}.art .card:after{width:200px;height:200px;left:26%;top:30%}.art .type{position:absolute;z-index:2;color:#fff;font-size:clamp(54px,8vw,108px);font-weight:900;letter-spacing:-.09em;line-height:.85;left:20%;top:22%;transform:rotate(-7deg)}.art .type small{display:block;font-size:12px;letter-spacing:.24em;margin:20px 0 0 6px;font-weight:800}.art .sticker{position:absolute;z-index:3;background:var(--lime);color:#171817;width:118px;height:118px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;font-weight:900;line-height:1.35;right:0;bottom:4%;transform:rotate(12deg)}.ticker{background:var(--orange);color:#171817;padding:13px 0;overflow:hidden;white-space:nowrap;font-size:14px;font-weight:900;letter-spacing:.12em}.ticker div{display:inline-block;animation:tick 40s linear infinite}.ticker span{padding:0 22px}@keyframes tick{to{transform:translateX(-50%)}}@media (prefers-reduced-motion:reduce){.ticker div{animation:none}}.course{gap:20px}a.card{border-radius:0;padding:0;background:var(--card);border:1px solid var(--line);transition:transform .2s}a.card:hover{transform:translateY(-4px);border-color:var(--ink)}a.card .mockup{height:210px;display:flex;align-items:center;justify-content:center}a.card .mockup.b{background:var(--blue)}a.card .mockup.o{background:var(--orange)}a.card .win{width:76%;height:70%;background:#f8f7f2;color:#171817;padding:12px 14px;box-shadow:0 12px 30px #0003}a.card .win .dots{font-size:9px;letter-spacing:.2em;color:#777;border-bottom:1px solid #ddd;padding-bottom:7px}a.card .win b{display:block;font-size:clamp(22px,2.6vw,32px);font-weight:900;letter-spacing:-.05em;line-height:1.05;margin-top:14px}a.card .win i{display:block;height:5px;background:#ddd;width:68%;margin-top:9px}a.card .body{padding:22px 24px 26px}a.card h2{margin:4px 0 8px;font-size:26px}a.card .go{color:var(--blue)}.badge{background:var(--lime);color:#171817}.common{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.common a{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--card);padding:18px 20px;font-weight:800}.common a small{display:block;font-weight:500;color:var(--muted);font-size:13px;margin-top:4px}.common a:hover{border-color:var(--ink)}@media (max-width:760px){.hero{grid-template-columns:1fr;min-height:0}.art{height:300px}}
+.ticker span.tsep{display:inline-block;width:9px;height:9px;padding:0;border-radius:50%;background:currentColor;vertical-align:middle;margin:0}.step p.warn{margin-top:14px;color:var(--key,#cc3f1c);font-weight:600}.step p.warn b{display:inline;margin:0;font-weight:800;font-size:inherit}.step p.warn .sub{display:block;margin-top:8px;color:var(--muted);font-weight:400}body{text-wrap:pretty}h1,h2,h3{text-wrap:balance}br.sb{display:none}@media (min-width:720px){br.sb{display:inline}}
+td a[href*="youtu"]{background:#c4302b;border-color:#c4302b !important;color:#fff !important;border-radius:999px !important;padding:5px 14px !important}td a[href*="youtu"]:before{content:"";display:inline-block;border-left:7px solid currentColor;border-top:4.5px solid transparent;border-bottom:4.5px solid transparent;margin-right:6px;vertical-align:0}td a[href*="youtu"]:hover{background:#9e2620 !important}td a[href*="colab.research"]{border-radius:7px !important}td a.note{display:inline-block;margin:3px 6px 3px 0;padding:4px 11px;border-radius:7px;background:#171817;color:#fff !important;font-size:13px;font-weight:800;line-height:1.3;text-decoration:none;white-space:nowrap}td a.note:hover{background:var(--key,#2948ed)}@media (prefers-color-scheme:dark){td a.note{background:#f3f0e9;color:#171817 !important}}td a[href*="colab.research"],td a[href*="youtu"]{display:inline-block;margin:3px 6px 3px 0;padding:4px 11px;border:1.5px solid currentColor;border-radius:999px;font-size:13px;font-weight:800;line-height:1.3;text-decoration:none;white-space:nowrap}td a[href*="colab.research"]:after,td a[href*="youtu"]:after{content:" ↗";font-weight:700}td a[href*="colab.research"]:hover,td a[href*="youtu"]:hover{background:var(--key,#2948ed);border-color:var(--key,#2948ed);color:var(--on-key,#fff)}
+:root{--orange-deep:#cc3f1c}nav.top .menu a.yt,.pmnav .menu a.yt{color:#cc3f1c}a.btn.yt{background:#cc3f1c;color:#fff}.ticker{color:#fff}@media (prefers-color-scheme:dark){nav.top .menu a.yt,.pmnav .menu a.yt{color:#ff8a6b}}
+:root{--key:#cc3f1c;--fill:#f15a35;--on-key:#fff}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--key:#ff8a6b}}h1 .blue,.no,a.card .go{color:var(--key)}.eyebrow:before{background:var(--key)}.art .card{background:var(--fill)}.art .type{color:#fff}.art .card:before,.art .card:after{border-color:#ffffff80}.ticker{background:var(--fill);color:#fff}.step{border-top-color:var(--fill)}a.btn.yt{background:#cc3f1c;color:#fff}.note-wrap{max-width:900px}.note-wrap h2{margin-top:64px}.note-wrap h3{font-size:22px;margin:30px 0 8px;letter-spacing:-.03em}.note-wrap p,.note-wrap li{font-size:17px;line-height:1.85}.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:22px}.keys div{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--fill,#f15a35);border-radius:14px;padding:18px 20px;font-size:16px;line-height:1.7}.keys b{display:block;font-size:13px;letter-spacing:.1em;color:var(--key);margin-bottom:4px}.code{margin:14px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}.code pre{margin:0;padding:14px 18px;font:15px/1.6 "JetBrains Mono",Consolas,monospace;background:#ebe8df;white-space:pre-wrap}.code .res{padding:10px 18px;font:15px/1.6 "JetBrains Mono",Consolas,monospace;border-top:1px dashed var(--line);white-space:pre-wrap}.code .res:before{content:"결과  ";font:700 12px Pretendard,sans-serif;color:var(--muted)}.code .res.multi:before{display:block;margin-bottom:2px}.code .res.multi{white-space:pre;overflow-x:auto;overflow-wrap:normal;word-break:normal}.code .res.err{color:#c4302b}.code .res.none{color:var(--muted);font-family:inherit;font-size:14px}.code .cnote{padding:0 18px 12px;font-size:14px;color:var(--muted)}figure{margin:22px 0}figure img{width:100%;border-radius:12px;border:1px solid var(--line)}figcaption{font-size:13px;color:var(--muted);margin-top:6px}.box{border-radius:12px;padding:16px 20px;margin:18px 0;font-size:16px;line-height:1.75}.box b{display:block;margin-bottom:4px}.box.warn{background:#fdecea;border-left:5px solid #c4302b}.box.exam{background:#eef1fe;border-left:5px solid #2948ed}.box.tip{background:#f3f6dc;border-left:5px solid #9bb31e}.note-wrap table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px}.note-wrap th,.note-wrap td{border:1px solid var(--line);padding:9px 12px;text-align:left}.note-wrap table.nw1 td:first-child{white-space:nowrap}.note-wrap th{background:var(--card)}.note-wrap td code,.note-wrap p code,.note-wrap li code{font-family:"JetBrains Mono",Consolas,monospace;background:#ebe8df;border-radius:5px;padding:1px 6px;font-size:.92em}@media (prefers-color-scheme:dark){.code pre,.note-wrap code{background:#10110f !important}.box.warn{background:#3a1d1b}.box.exam{background:#1c2140}.box.tip{background:#2a2f14}}.notenav{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin:72px 0 24px;padding-top:28px;border-top:1px solid var(--line)}.notenav a.btn{margin:0;line-height:1.2}.notenav a:first-child{justify-self:start}.notenav a:last-child{justify-self:end}@media (max-width:560px){.notenav{grid-template-columns:1fr;justify-items:center}.notenav a:first-child,.notenav a:last-child{justify-self:center}.notenav span{display:none}}.printhint{font-size:13px;color:var(--muted);margin-top:10px}.note-wrap .btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.note-wrap .btns a.btn{margin:0;line-height:1.2}@media print{nav.top,.pmfoot,.ticker,.printbtn,.btns,.notenav,.note-wrap>a.home,.printhint{display:none !important}body{background:#fff !important;color:#000}@page{margin:16mm 14mm 18mm}main{padding-top:0 !important}@page{@bottom-left{content:"피노 · 유튜브 「비개발자 PM의 AI 노트」 @pm_ainote · 개인 학습용, 재배포 금지";font-family:Pretendard,sans-serif;font-size:8.5pt;color:#8a8a84}@bottom-right{content:"노베이스 9강 데이터 읽고 훑어보기 · " counter(page) " / " counter(pages);font-family:Pretendard,sans-serif;font-size:8.5pt;color:#8a8a84}}.note-wrap h2{margin-top:28px;break-after:avoid;break-inside:avoid}.note-wrap h3{break-after:avoid}.code,figure,.box,table,.keys{break-inside:avoid}a{color:inherit;text-decoration:none}}</style>
+</head>
+<body>
+<nav class="top"><div class="in"><a class="brand" href="../../">피노<span>’</span>s AICE 자료실</a><div class="menu"><a class="yt" href="https://www.youtube.com/@pm_ainote" target="_blank" rel="noopener" aria-label="유튜브 채널 (새 탭)">유튜브 채널 ↗</a><a href="https://aice.study/info/aice/asso" target="_blank" rel="noopener" aria-label="시험 공식 안내 (새 탭, AICE 홈페이지)">시험 공식 안내 ↗</a><a href="../../cram.html">응시 후기 · 벼락치기</a></div></div></nav>
+<main>
+<div class="note-wrap"><a class="home" href="../">← 노베이스 자료</a><div class="eyebrow" style="margin-top:22px">NO-BASE · 9강 개념 정리</div><h1 style="font-size:clamp(40px,6vw,72px);letter-spacing:-.06em;line-height:1.05;margin-top:12px">데이터 읽고 훑어보기</h1><p class="lead">9강 영상에서 배운 내용을 읽기 쉽게 정리했어요. 코드의 결과는 모두 실제로 실행한 값이에요. 인쇄하거나 「PDF로 저장」하면 교재처럼 볼 수 있어요.</p><div class="btns" style="margin-top:20px"><a class="btn yt" href="https://www.youtube.com/playlist?list=PLeSpDv6YH7-8" target="_blank" rel="noopener">9강 영상 보기 ↗</a><a class="btn sub" href="https://colab.research.google.com/github/pm-ainote/aice/blob/main/nobase/notebooks/l09_follow.ipynb" target="_blank" rel="noopener">따라 입력 노트북 ↗</a><a class="btn sub" href="https://colab.research.google.com/github/pm-ainote/aice/blob/main/nobase/notebooks/l09_quiz.ipynb" target="_blank" rel="noopener">확인 문제 노트북 ↗</a><a class="btn sub" href="../">노베이스 자료 목록</a><a class="btn sub printbtn" href="#" onclick="window.print();return false">인쇄 · PDF 저장</a></div><p class="printhint">인쇄 창에서 <b>여백은 「기본값」</b>, 「머리글 및 바닥글」은 끄고 저장하면 쪽마다 여백과 채널 정보가 깔끔하게 들어가요.</p><h2><span class="no">01</span>오늘의 핵심</h2><div class="keys"><div><b>하나</b>파일은 <strong>pd.read_csv</strong>로 읽어서 df 같은 변수에 저장해요. 파일을 찾지 못하면 FileNotFoundError가 발생해요.</div>
+<div><b>둘</b>처음 보는 표는 <strong>head</strong>로 몇 줄을 보고, <strong>shape</strong>로 크기를 확인해요.</div>
+<div><b>셋</b><strong>info</strong>로 빈칸과 자료형을, <strong>describe</strong>로 요약한 값과 이상치를 확인해요. 빈칸의 개수만 셀 때는 <strong>isnull</strong>과 <strong>sum</strong>을 이어서 써요.</div></div><div class="box exam"><b>시험에서는</b>공식 샘플 두 가지(와인 · 내비게이션) 모두 2번에서 파일을 읽고 맨 위 몇 줄을 확인해요. 빈칸의 개수를 세는 방법은 공식 샘플 6번에도 나와요.</div><h2><span class="no">02</span>오늘의 데이터: 배달 주문</h2><figure><img src="img/l09_s02.webp" alt="주문 하나가 가로 한 줄"><figcaption>주문 하나가 가로 한 줄</figcaption></figure>
+<p>이 과정을 위해 직접 만든 가상의 배달 주문 데이터예요. 주문 하나가 행 하나이고, 모두 100건이 들어 있어요. 컬럼은 8개예요.</p>
+<table class="nw1"><tr><th>컬럼</th><th>뜻</th></tr>
+<tr><td>order_id</td><td>주문 번호</td></tr><tr><td>region</td><td>지역</td></tr><tr><td>menu</td><td>메뉴</td></tr><tr><td>price</td><td>가격</td></tr>
+<tr><td>distance</td><td>거리(km)</td></tr><tr><td>weather</td><td>날씨</td></tr><tr><td>rider_age</td><td>배달원 나이</td></tr><tr><td>minutes</td><td>배달에 걸린 시간(분)</td></tr></table><div class="box tip"><b>값을 코드에 입력할 때</b>메뉴는 pizza처럼 영어로, 지역과 날씨는 동구와 비처럼 한글로 적혀 있어요. 표에 적힌 글자 그대로 입력해야 해요.</div><h2><span class="no">03</span>파일 준비하고 읽기</h2><figure><img src="img/l09_s03.webp" alt="준비 셀을 실행하면 파일이 코랩 안에 저장돼요"><figcaption>준비 셀을 실행하면 파일이 코랩 안에 저장돼요</figcaption></figure>
+<p>따라 입력 노트북 맨 위에 <b>준비 셀</b>이 있어요. 시프트 엔터로 실행해서 <b>준비 완료</b>라고 나오면, 배달 주문 파일이 코랩 안에 저장된 거예요. 준비 셀의 코드는 외우지 않아도 돼요.</p>
+<p>파일 이름은 delivery.csv 예요. 점 뒤의 csv 는 7강에서 본 것처럼, 쉼표로 칸을 나눈 표 파일이라는 표시예요.</p><div class="box warn"><b>코랩을 닫았다가 다시 열면</b>내려받은 파일이 사라질 수 있어요. 그때는 준비 셀부터 아래로 차례대로 다시 실행해요.</div><div class="code"><pre>import pandas as pd</pre><div class="res none">(화면에 아무것도 안 나와요)</div></div><div class="code"><pre>df = pd.read_csv(&#x27;delivery.csv&#x27;)</pre><div class="res none">(화면에 아무것도 안 나와요)</div><div class="cnote">표를 읽어서 df 라는 상자에 넣기만 했기 때문에 아무것도 나오지 않아요. 에러가 없다면 파일을 읽은 거예요.</div></div><p>파일 이름은 문자라서 따옴표로 감싸요. 시험에서는 문제에 적힌 파일 이름을 확인해서 넣어요. 철자를 틀리면 파일을 찾을 수 없다는 뜻의 FileNotFoundError가 발생해요.</p><div class="code"><pre>df = pd.read_csv(&#x27;delivry.csv&#x27;)</pre><div class="res err">FileNotFoundError: [Errno 2] No such file or directory: &#x27;delivry.csv&#x27;</div><div class="cnote">따옴표 안의 이름을 한 글자씩 확인해 보세요. 이름이 맞는데도 같은 에러가 나오면, 준비 셀을 실행했는지 확인해요.</div></div><h2><span class="no">04</span>head · tail 로 몇 줄 보기</h2><figure><img src="img/l09_s05.webp" alt="head = 맨 위, tail = 맨 아래"><figcaption>head = 맨 위, tail = 맨 아래</figcaption></figure>
+<p>head(헤드)는 머리라는 뜻이고, 표의 맨 위 몇 줄만 보여 줘요. 줄 수를 정하지 않으면 다섯 줄이 나와요. 6강에서 배운 기본값, 즉 넣지 않으면 대신 쓰는 값이 5이기 때문이에요.</p><div class="code"><pre>df.head()</pre><div class="res multi">   order_id region     menu  price  distance weather  rider_age  minutes
+0         1   북구    pizza  29000       3.2      비       50.0       33
+1         2   동구   burger  12000       4.9    맑음       24.0       37
+2         3   남구  chicken  23000       5.6    맑음       51.0       39
+3         4   북구    pizza  29000       3.7      비       32.0       41
+4         5   동구  chicken  20000       2.3      비       38.0       27</div></div><p>괄호 안에 3을 넣으면 세 줄만 나와요. 시험에서 네 줄을 확인하라고 하면 4를 넣으면 돼요.</p><div class="code"><pre>df.head(3)</pre><div class="res multi">   order_id region     menu  price  distance weather  rider_age  minutes
+0         1   북구    pizza  29000       3.2      비       50.0       33
+1         2   동구   burger  12000       4.9    맑음       24.0       37
+2         3   남구  chicken  23000       5.6    맑음       51.0       39</div></div><p>맨 아래 줄이 궁금할 때는 꼬리라는 뜻의 tail(테일)을 써요.</p><div class="code"><pre>df.tail()</pre><div class="res multi">    order_id region     menu  price  distance weather  rider_age  minutes
+95        96   동구  chicken  22000       2.6    맑음       52.0       27
+96        97   동구  chicken  21000       3.2      비       26.0       36
+97        98   동구  chicken  24000       2.4      비       32.0       33
+98        99   서구  chicken  23000       2.6      비       35.0       32
+99       100   동구  chicken  25000       1.6    맑음       21.0       20</div></div><h2><span class="no">05</span>shape 로 크기 보기</h2><figure><img src="img/l09_s06.webp" alt="행의 수와 컬럼의 수"><figcaption>행의 수와 컬럼의 수</figcaption></figure>
+<p>shape(셰이프)는 8강에서 배운 대로, 표의 행 수와 컬럼 수를 알려 주는 속성이에요.</p><div class="code"><pre>df.shape</pre><div class="res">(100, 8)</div><div class="cnote">행이 100개, 컬럼이 8개라는 뜻이에요.</div></div><table><tr><th>괄호를 붙여요</th><th>괄호를 붙이지 않아요</th></tr>
+<tr><td>head() 처럼 표에게 일을 시키는 메서드</td><td>shape 처럼 표가 이미 가진 정보, 즉 속성</td></tr></table>
+<p>표를 읽은 다음에는 크기도 꼭 확인해 두세요. 나중에 행을 삭제하거나 컬럼을 추가했을 때 크기가 어떻게 바뀌었는지 비교할 수 있어요.</p><h2><span class="no">06</span>info 로 빈칸 찾기</h2><figure><img src="img/l09_s07.webp" alt="Non-Null Count = 값이 들어 있는 행의 수"><figcaption>Non-Null Count = 값이 들어 있는 행의 수</figcaption></figure>
+<p>info(인포)는 정보라는 뜻이에요. 우리 표의 컬럼 하나가 결과에서는 가로 한 줄로 나와요.</p><div class="code"><pre>df.info()</pre><div class="res multi">&lt;class &#x27;pandas.core.frame.DataFrame&#x27;&gt;
+RangeIndex: 100 entries, 0 to 99
+Data columns (total 8 columns):
+ #   Column     Non-Null Count  Dtype  
+---  ------     --------------  -----  
+ 0   order_id   100 non-null    int64  
+ 1   region     100 non-null    object 
+ 2   menu       100 non-null    object 
+ 3   price      100 non-null    int64  
+ 4   distance   98 non-null     float64
+ 5   weather    100 non-null    object 
+ 6   rider_age  97 non-null     float64
+ 7   minutes    100 non-null    int64  
+dtypes: float64(2), int64(3), object(3)
+memory usage: 6.4+ KB</div><div class="cnote">글자가 많이 나오는데, 가운데 표만 보면 돼요.</div></div><p>Null(널)은 비어 있다는 뜻이고, 앞에 Non 이 붙으면 비어 있지 않다는 뜻이에요. 전체가 100행인데 distance 는 98이라 두 칸이, rider_age 는 97이라 세 칸이 비어 있어요.</p>
+<p>표에서 비어 있는 칸에는 <b>NaN(난)</b>이라고 적혀 나와요.</p><div class="box tip"><b>빈칸을 먼저 찾는 이유</b>데이터를 학습해서 예측하는 프로그램을 모델이라고 하는데, 빈칸이 있으면 학습하지 못하는 모델이 많아요. 처리하는 방법은 전처리 파트에서 배워요.</div><h2><span class="no">07</span>Dtype = 컬럼마다 값의 종류</h2><figure><img src="img/l09_s08.webp" alt="info 결과의 맨 오른쪽 세로 줄"><figcaption>info 결과의 맨 오른쪽 세로 줄</figcaption></figure>
+<table class="nw1"><tr><th>Dtype</th><th>뜻</th><th>우리 표에서</th></tr>
+<tr><td>int64</td><td>정수</td><td>주문 번호, 가격, 걸린 시간</td></tr>
+<tr><td>float64</td><td>소수점이 있는 숫자</td><td>거리, 배달원 나이</td></tr>
+<tr><td>object</td><td>지금은 문자라고 생각하면 돼요</td><td>지역, 메뉴, 날씨</td></tr></table><div class="box warn"><b>나이는 정수인데 왜 float64 일까?</b>숫자 컬럼에 빈칸이 있으면, 판다스가 파일을 읽을 때 소수점이 있는 숫자로 바꾸기 때문이에요. 그래서 head 로 봤을 때도 나이가 50.0처럼 보였어요.</div><h2><span class="no">08</span>describe 로 숫자 요약 보기</h2><figure><img src="img/l09_s09.webp" alt="숫자 컬럼을 요약한 여덟 줄"><figcaption>숫자 컬럼을 요약한 여덟 줄</figcaption></figure>
+<p>describe(디스크라이브)는 설명한다는 뜻이에요. 숫자 컬럼마다 요약한 값이 여덟 줄로 나와요.</p><div class="code"><pre>df.describe()</pre><div class="res multi">         order_id         price   distance   rider_age     minutes
+count  100.000000    100.000000  98.000000   97.000000  100.000000
+mean    50.500000  19920.000000   3.227551   39.927835   31.830000
+std     29.011492   5926.622013   1.551107   20.165073    9.707911
+min      1.000000   9000.000000   0.500000    0.000000   11.000000
+25%     25.750000  13750.000000   1.900000   29.000000   26.000000
+50%     50.500000  22000.000000   3.200000   39.000000   32.500000
+75%     75.250000  24000.000000   4.475000   50.000000   38.250000
+max    100.000000  29000.000000   6.000000  200.000000   55.000000</div><div class="cnote">소수점 아래가 모두 0이면 소수점 앞의 숫자만 읽으면 돼요.</div></div><table class="nw1"><tr><th>줄</th><th>뜻</th></tr>
+<tr><td>count</td><td>값이 들어 있는 칸의 수</td></tr><tr><td>mean</td><td>평균. 걸린 시간의 평균은 32분쯤이에요</td></tr>
+<tr><td>std</td><td>값이 평균에서 얼마나 퍼져 있는지. 오늘은 이름만 보고 넘어가도 돼요</td></tr>
+<tr><td>min · max</td><td>가장 작은 값 · 가장 큰 값</td></tr>
+<tr><td>50%</td><td>값을 작은 것부터 줄 세웠을 때 한가운데 값</td></tr>
+<tr><td>25% · 75%</td><td>앞에서 4분의 1 지점 · 4분의 3 지점의 값</td></tr></table>
+<p>주문 번호도 숫자라서 함께 나오지만, 번호의 평균은 아무 뜻이 없으니 읽지 않아도 돼요.</p><h2><span class="no">09</span>이상한 값 찾기</h2><figure><img src="img/l09_s10.webp" alt="배달원 나이를 점으로 찍은 그림"><figcaption>배달원 나이를 점으로 찍은 그림</figcaption></figure>
+<p>배달원 나이의 가장 작은 값은 0이고, 가장 큰 값은 200이에요. 대부분 20살에서 55살 사이에 모여 있는데 점 두 개만 멀리 떨어져 있어요. 이런 값이 5강에서 배운 <b>이상치</b>, 즉 정상 범위를 벗어난 값이에요.</p><div class="box tip"><b>이상치를 의심할 때</b>가장 작은 값(min)과 가장 큰 값(max)부터 확인하면 빨라요. 처리하는 방법은 전처리 파트에서 배워요.</div><h2><span class="no">10</span>빈칸의 개수 세기</h2><figure><img src="img/l09_s11b.webp" alt="비어 있는지 묻고, 컬럼마다 더하기"><figcaption>비어 있는지 묻고, 컬럼마다 더하기</figcaption></figure>
+<p>isnull(이즈널)은 비어 있는지 묻는 메서드예요. 비어 있는 칸은 True, 값이 있는 칸은 False 로 바뀐 새 표가 나와요. 원래 표인 df 는 그대로 있어요.</p><div class="code"><pre>df.isnull()</pre><div class="res multi">    order_id  region   menu  price  distance  weather  rider_age  minutes
+0      False   False  False  False     False    False      False    False
+1      False   False  False  False     False    False      False    False
+2      False   False  False  False     False    False      False    False
+3      False   False  False  False     False    False      False    False
+4      False   False  False  False     False    False      False    False
+..       ...     ...    ...    ...       ...      ...        ...      ...
+95     False   False  False  False     False    False      False    False
+96     False   False  False  False     False    False      False    False
+97     False   False  False  False     False    False      False    False
+98     False   False  False  False     False    False      False    False
+99     False   False  False  False     False    False      False    False
+
+[100 rows x 8 columns]</div><div class="cnote">행이 많으면 맨 위와 맨 아래 다섯 줄씩만 보여 줘요. 거기에는 빈칸이 없어서 False 만 보이고, True 는 가운데에 숨어 있어요.</div></div><p>그래서 눈으로 찾는 대신 개수를 세요. sum(썸)은 합계라는 뜻이에요. 더할 때 True 는 1, False 는 0으로 계산해서 합계가 곧 빈칸의 개수가 돼요.</p><div class="code"><pre>df.isnull().sum()</pre><div class="res multi">order_id     0
+region       0
+menu         0
+price        0
+distance     2
+weather      0
+rider_age    3
+minutes      0
+dtype: int64</div><div class="cnote">점으로 이어 쓴 메서드는 왼쪽부터 차례대로 실행돼요. 거리는 2, 배달원 나이는 3으로, info 로 구한 개수와 같아요.</div></div><h2><span class="no">11</span>공식 문서에서 확인하기</h2><figure><img src="img/l09_s12.webp" alt="API reference → DataFrame → head (2026년 12월 기준)"><figcaption>API reference → DataFrame → head (2026년 12월 기준)</figcaption></figure>
+<p>주소창에 <code>pandas.pydata.org/docs</code> 를 입력해서 열어요. 맨 위 메뉴에서 API reference 를 누르고, DataFrame 을 누른 뒤, 목록에서 head 를 찾아 눌러요.</p>
+<p>인자를 설명하는 Parameters 칸에 <b>n</b> 이라는 인자가 있고, <b>default 5</b> 라고 적혀 있어요. default(디폴트)는 기본값이라는 뜻이에요. 기본값이 궁금할 때는 이렇게 default 를 찾으면 돼요.</p><h2><span class="no">12</span>스스로 확인하기</h2><ul><li>표의 맨 위 일곱 줄만 보려면 head 괄호 안에 무엇을 넣을까요? (정답: 7)</li>
+<li>컬럼마다 값이 몇 개 들어 있는지와 자료형을 한 번에 확인하는 메서드는? (정답: info)</li></ul><div class="box tip"><b>답안 확인 습관</b>배달에 가장 오래 걸린 시간을 answer 에 저장하는 문제라면, describe 결과에서 minutes 컬럼의 max 줄을 읽어요. 값이 맞는지, 변수 이름이 문제와 같은지 print 로 확인해요.</div><div class="code"><pre>answer = 55
+print(answer)</pre><div class="res">55</div></div><nav class="notenav"><a class="btn sub" href="l08.html">← 8강 정리 노트</a><a class="btn" href="../">노베이스 자료 목록</a><span></span></nav></div>
+</main>
+<style id="pmfoot-css">.pmfoot{border-top:1px solid #1718172b;margin-top:64px;font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif}.pmfoot .in{max-width:1180px;margin:0 auto;padding:22px 6% 34px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;font-size:12.5px;color:#5d5f58}.pmfoot a{color:inherit;text-decoration:underline;text-underline-offset:3px}@media (prefers-color-scheme:dark){.pmfoot{border-color:#f3f0e930}.pmfoot .in{color:#a9aba3}}</style><footer class="pmfoot"><div class="in"><span>피노’s AICE 자료실 · 개인이 만든 비공식 학습 자료</span><a href="../../privacy.html">개인정보처리방침</a></div></footer>
+</body>
+</html>

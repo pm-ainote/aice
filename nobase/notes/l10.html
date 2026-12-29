@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>노베이스 AICE Associate 10강 개념 정리 · 원하는 부분 고르기</title>
+<meta name="description" content="노베이스 AICE Associate 10강 원하는 부분 고르기 개념 정리 노트">
+<meta property="og:title" content="노베이스 AICE Associate 10강 개념 정리 · 원하는 부분 고르기">
+<meta property="og:description" content="노베이스 AICE Associate 10강 원하는 부분 고르기 개념 정리 노트">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--link:#2456D6;--xl:#1D6F42;--x:#B45309;--g:#4B5563;--bg:#FBFBF8;--ink:#1A2033;--muted:#59617A;--line:#E1E4EB;--card:#fff;--a:#2F6BFF;--p:#0E9F7A;--m:#7C4DEB}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12151F;--ink:#ECEEF4;--muted:#A3A9BA;--line:#2A3040;--card:#1A1F2C;--xl:#4CC38A;--link:#8AB0FF}}
+:root[data-theme="dark"]{--bg:#12151F;--ink:#ECEEF4;--muted:#A3A9BA;--line:#2A3040;--card:#1A1F2C;--xl:#4CC38A;--link:#8AB0FF}
+a{color:var(--link)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif;line-height:1.6;word-break:keep-all;overflow-wrap:break-word}
+main{max-width:980px;margin:0 auto;padding:48px 16px 80px}
+.bar{display:flex;gap:6px;height:12px;margin-bottom:28px}
+.bar i{border-radius:6px}
+h1{font-size:clamp(30px,6vw,48px);font-weight:900;letter-spacing:-1.5px;line-height:1.15}
+.lead{margin-top:14px;font-size:18px;color:var(--muted)}
+h2{font-size:24px;font-weight:800;margin:48px 0 16px;letter-spacing:-.5px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.step b{display:block;font-size:17px;margin-bottom:6px}
+.step p{font-size:15px;color:var(--muted)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+a.btn{display:inline-block;text-decoration:none;font-weight:700;font-size:15px;padding:10px 16px;border-radius:10px;background:var(--ink);color:var(--bg)}
+a.btn.sub{background:transparent;color:var(--ink);border:1px solid var(--line)}
+a.btn.yt{background:#FF0000;color:#fff}
+a.btn.cards{background:#15152B;color:#F5B942;border:1px solid #F5B942}
+a.btn.xl{background:transparent;color:var(--xl);border:1.5px solid var(--xl)}
+a.btn:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);font-size:15px;vertical-align:middle}
+th{font-size:13px;color:var(--muted);font-weight:700}
+tr:last-child td{border-bottom:0}
+.d{font-weight:900;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;font-weight:800;color:#fff;border-radius:999px;padding:2px 10px;margin-right:6px}
+.soon{color:var(--muted);font-size:14px}
+td a{color:var(--link);font-weight:700;text-decoration:none;margin-right:12px;white-space:nowrap}
+.note{margin-top:48px;font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:20px}
+@media (max-width:640px){th,td{padding:12px 10px}td{overflow-wrap:anywhere}
+/* 휴대폰: 날짜별 표를 한 줄에 하나씩 카드로. 일차·영역 → 주제 → 버튼 두 개 */
+table.days thead{display:none}
+table.days,table.days tbody{display:block}
+table.days tr{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px 10px;padding:16px;border-bottom:1px solid var(--line)}
+table.days tr:last-child{border-bottom:0}
+table.days td{display:block;padding:0;border:0}
+table.days td.d{grid-row:1;white-space:nowrap;font-size:17px}
+table.days td:nth-child(3){grid-row:1;justify-self:start}
+table.days td:nth-child(2),table.days td:nth-child(4){grid-column:1/-1}
+table.days td:nth-child(4){display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+table.days td a{margin:0;padding:8px 12px;border:1px solid var(--line);border-radius:8px;white-space:nowrap;overflow-wrap:normal}
+/* 휴대폰: 공식 샘플 대응표도 카드로. 문항·형식·배우는 날 → 핵심 함수 */
+table.samples thead{display:none}
+table.samples,table.samples tbody{display:block}
+table.samples tr{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:4px 12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+table.samples tr:last-child{border-bottom:0}
+table.samples td{display:block;padding:0;border:0;overflow-wrap:normal}
+table.samples td:nth-child(1){grid-row:1;font-weight:800;white-space:nowrap}table.samples td:nth-child(1)::after{content:"번"}
+table.samples td:nth-child(2){grid-row:1;color:var(--muted);font-size:14px}
+table.samples td:nth-child(4){grid-row:1;white-space:nowrap}
+table.samples td:nth-child(3){grid-column:1/-1;overflow-wrap:break-word}
+/* 휴대폰: 업데이트 기록은 날짜를 위에, 내용을 아래에 */
+table.log thead{display:none}
+table.log,table.log tbody,table.log tr,table.log td{display:block}
+table.log tr{padding:14px 16px;border-bottom:1px solid var(--line)}
+table.log tr:last-child{border-bottom:0}
+table.log td{padding:0;border:0}
+table.log td.d{margin-bottom:4px}}
+
+nav.top{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}nav.top .in{max-width:980px;margin:0 auto;padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}nav.top a{color:var(--ink);text-decoration:none;font-weight:700;font-size:15px}nav.top .brand{font-weight:900;font-size:16px}nav.top .menu{display:flex;flex-wrap:wrap;gap:6px 16px}nav.top .menu a{color:var(--muted)}nav.top .menu a.yt{color:#E00000}nav.top a:hover{text-decoration:underline}
+.course{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:28px}a.card{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 24px;transition:border-color .15s}a.card:hover,a.card:focus-visible{border-color:var(--ink);outline:none}a.card .k{font-size:13px;font-weight:800;letter-spacing:.02em;color:var(--muted)}a.card h2{margin:6px 0 10px;font-size:26px}a.card p{font-size:15px;color:var(--muted)}a.card ul{margin:14px 0 0 18px;font-size:15px}a.card .go{display:inline-block;margin-top:18px;font-weight:800}.badge{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:2px 10px;margin-left:6px;background:#FBE3E8;color:#8C1D40}td .wait{color:var(--muted);font-size:14px}
+:root{--paper:#f3f0e9;--blue:#2948ed;--orange:#f15a35;--lime:#d6ed61;--bg:var(--paper);--ink:#171817;--card:#fbfaf5;--line:#1718172b;--muted:#5d5f58;--link:#2948ed}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141513;--ink:#f3f0e9;--card:#1e201c;--line:#f3f0e930;--muted:#a9aba3;--link:#9fb0ff}h1 .blue,.no,a.card .go{color:#8fa2ff}}body{background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif}main{max-width:1180px;padding:40px 6% 90px}nav.top{background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}nav.top .in{max-width:1180px;padding:0 6%;min-height:64px}nav.top .brand{font-size:17px;font-weight:900;letter-spacing:-.04em}nav.top .brand span{color:var(--blue)}nav.top .menu a{font-size:13px;font-weight:800;color:var(--ink)}nav.top .menu a:hover{color:var(--blue);text-decoration:none}nav.top .menu a.yt{color:var(--orange)}.bar{display:none}.eyebrow{font-size:12px;letter-spacing:.14em;font-weight:900;text-transform:uppercase;margin-top:18px}.eyebrow:before{content:"";display:inline-block;width:24px;height:2px;background:var(--orange);vertical-align:middle;margin-right:10px}h1{font-size:clamp(40px,6.6vw,86px);line-height:1.02;letter-spacing:-.065em;font-weight:900;margin:22px 0 20px}h1 .blue{color:var(--blue)}.lead{font-size:16px;line-height:1.9;color:var(--muted);max-width:620px}h2{font-size:clamp(28px,4vw,46px);letter-spacing:-.06em;line-height:1.05;font-weight:900;margin:72px 0 22px}.no{display:block;font-size:12px;letter-spacing:.14em;font-weight:900;color:var(--blue);margin-bottom:12px}a.btn{border-radius:40px;padding:12px 20px;font-size:14px;font-weight:800;background:var(--ink);color:var(--bg)}a.btn.sub{border:1px solid var(--ink)}a.btn.yt{background:var(--orange);color:#171817}.step{background:var(--card);border:1px solid var(--line);border-radius:0;border-top:3px solid var(--ink)}table{border-radius:0;background:var(--card);border-color:var(--line)}th{color:var(--muted);letter-spacing:.04em}td a{color:var(--link)}.note{border-top:1px solid var(--line)}.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center;min-height:520px}.art{position:relative;height:420px}.art .card{position:absolute;right:2%;top:6%;width:80%;height:84%;background:var(--blue);transform:rotate(5deg);overflow:hidden}.art .card:before,.art .card:after{content:"";position:absolute;border:1px solid #ffffff80;border-radius:50%}.art .card:before{width:260px;height:260px;left:12%;top:18%}.art .card:after{width:200px;height:200px;left:26%;top:30%}.art .type{position:absolute;z-index:2;color:#fff;font-size:clamp(54px,8vw,108px);font-weight:900;letter-spacing:-.09em;line-height:.85;left:20%;top:22%;transform:rotate(-7deg)}.art .type small{display:block;font-size:12px;letter-spacing:.24em;margin:20px 0 0 6px;font-weight:800}.art .sticker{position:absolute;z-index:3;background:var(--lime);color:#171817;width:118px;height:118px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;font-weight:900;line-height:1.35;right:0;bottom:4%;transform:rotate(12deg)}.ticker{background:var(--orange);color:#171817;padding:13px 0;overflow:hidden;white-space:nowrap;font-size:14px;font-weight:900;letter-spacing:.12em}.ticker div{display:inline-block;animation:tick 40s linear infinite}.ticker span{padding:0 22px}@keyframes tick{to{transform:translateX(-50%)}}@media (prefers-reduced-motion:reduce){.ticker div{animation:none}}.course{gap:20px}a.card{border-radius:0;padding:0;background:var(--card);border:1px solid var(--line);transition:transform .2s}a.card:hover{transform:translateY(-4px);border-color:var(--ink)}a.card .mockup{height:210px;display:flex;align-items:center;justify-content:center}a.card .mockup.b{background:var(--blue)}a.card .mockup.o{background:var(--orange)}a.card .win{width:76%;height:70%;background:#f8f7f2;color:#171817;padding:12px 14px;box-shadow:0 12px 30px #0003}a.card .win .dots{font-size:9px;letter-spacing:.2em;color:#777;border-bottom:1px solid #ddd;padding-bottom:7px}a.card .win b{display:block;font-size:clamp(22px,2.6vw,32px);font-weight:900;letter-spacing:-.05em;line-height:1.05;margin-top:14px}a.card .win i{display:block;height:5px;background:#ddd;width:68%;margin-top:9px}a.card .body{padding:22px 24px 26px}a.card h2{margin:4px 0 8px;font-size:26px}a.card .go{color:var(--blue)}.badge{background:var(--lime);color:#171817}.common{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.common a{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--card);padding:18px 20px;font-weight:800}.common a small{display:block;font-weight:500;color:var(--muted);font-size:13px;margin-top:4px}.common a:hover{border-color:var(--ink)}@media (max-width:760px){.hero{grid-template-columns:1fr;min-height:0}.art{height:300px}}
+.ticker span.tsep{display:inline-block;width:9px;height:9px;padding:0;border-radius:50%;background:currentColor;vertical-align:middle;margin:0}.step p.warn{margin-top:14px;color:var(--key,#cc3f1c);font-weight:600}.step p.warn b{display:inline;margin:0;font-weight:800;font-size:inherit}.step p.warn .sub{display:block;margin-top:8px;color:var(--muted);font-weight:400}body{text-wrap:pretty}h1,h2,h3{text-wrap:balance}br.sb{display:none}@media (min-width:720px){br.sb{display:inline}}
+td a[href*="youtu"]{background:#c4302b;border-color:#c4302b !important;color:#fff !important;border-radius:999px !important;padding:5px 14px !important}td a[href*="youtu"]:before{content:"";display:inline-block;border-left:7px solid currentColor;border-top:4.5px solid transparent;border-bottom:4.5px solid transparent;margin-right:6px;vertical-align:0}td a[href*="youtu"]:hover{background:#9e2620 !important}td a[href*="colab.research"]{border-radius:7px !important}td a.note{display:inline-block;margin:3px 6px 3px 0;padding:4px 11px;border-radius:7px;background:#171817;color:#fff !important;font-size:13px;font-weight:800;line-height:1.3;text-decoration:none;white-space:nowrap}td a.note:hover{background:var(--key,#2948ed)}@media (prefers-color-scheme:dark){td a.note{background:#f3f0e9;color:#171817 !important}}td a[href*="colab.research"],td a[href*="youtu"]{display:inline-block;margin:3px 6px 3px 0;padding:4px 11px;border:1.5px solid currentColor;border-radius:999px;font-size:13px;font-weight:800;line-height:1.3;text-decoration:none;white-space:nowrap}td a[href*="colab.research"]:after,td a[href*="youtu"]:after{content:" ↗";font-weight:700}td a[href*="colab.research"]:hover,td a[href*="youtu"]:hover{background:var(--key,#2948ed);border-color:var(--key,#2948ed);color:var(--on-key,#fff)}
+:root{--orange-deep:#cc3f1c}nav.top .menu a.yt,.pmnav .menu a.yt{color:#cc3f1c}a.btn.yt{background:#cc3f1c;color:#fff}.ticker{color:#fff}@media (prefers-color-scheme:dark){nav.top .menu a.yt,.pmnav .menu a.yt{color:#ff8a6b}}
+:root{--key:#cc3f1c;--fill:#f15a35;--on-key:#fff}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--key:#ff8a6b}}h1 .blue,.no,a.card .go{color:var(--key)}.eyebrow:before{background:var(--key)}.art .card{background:var(--fill)}.art .type{color:#fff}.art .card:before,.art .card:after{border-color:#ffffff80}.ticker{background:var(--fill);color:#fff}.step{border-top-color:var(--fill)}a.btn.yt{background:#cc3f1c;color:#fff}.note-wrap{max-width:900px}.note-wrap h2{margin-top:64px}.note-wrap h3{font-size:22px;margin:30px 0 8px;letter-spacing:-.03em}.note-wrap p,.note-wrap li{font-size:17px;line-height:1.85}.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:22px}.keys div{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--fill,#f15a35);border-radius:14px;padding:18px 20px;font-size:16px;line-height:1.7}.keys b{display:block;font-size:13px;letter-spacing:.1em;color:var(--key);margin-bottom:4px}.code{margin:14px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}.code pre{margin:0;padding:14px 18px;font:15px/1.6 "JetBrains Mono",Consolas,monospace;background:#ebe8df;white-space:pre-wrap}.code .res{padding:10px 18px;font:15px/1.6 "JetBrains Mono",Consolas,monospace;border-top:1px dashed var(--line);white-space:pre-wrap}.code .res:before{content:"결과  ";font:700 12px Pretendard,sans-serif;color:var(--muted)}.code .res.multi:before{display:block;margin-bottom:2px}.code .res.multi{white-space:pre;overflow-x:auto;overflow-wrap:normal;word-break:normal}.code .res.err{color:#c4302b}.code .res.none{color:var(--muted);font-family:inherit;font-size:14px}.code .cnote{padding:0 18px 12px;font-size:14px;color:var(--muted)}figure{margin:22px 0}figure img{width:100%;border-radius:12px;border:1px solid var(--line)}figcaption{font-size:13px;color:var(--muted);margin-top:6px}.box{border-radius:12px;padding:16px 20px;margin:18px 0;font-size:16px;line-height:1.75}.box>b:first-child{display:block;margin-bottom:4px}.box.warn{background:#fdecea;border-left:5px solid #c4302b}.box.exam{background:#eef1fe;border-left:5px solid #2948ed}.box.tip{background:#f3f6dc;border-left:5px solid #9bb31e}.note-wrap table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px}.note-wrap th,.note-wrap td{border:1px solid var(--line);padding:9px 12px;text-align:left}.note-wrap table.nw1 td:first-child{white-space:nowrap}.note-wrap th{background:var(--card)}.note-wrap td code,.note-wrap .box code,.note-wrap p code,.note-wrap li code{font-family:"JetBrains Mono",Consolas,monospace;background:#ebe8df;border-radius:5px;padding:1px 6px;font-size:.92em}@media (prefers-color-scheme:dark){.code pre,.note-wrap code{background:#10110f !important}.box.warn{background:#3a1d1b}.box.exam{background:#1c2140}.box.tip{background:#2a2f14}}.notenav{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin:72px 0 24px;padding-top:28px;border-top:1px solid var(--line)}.notenav a.btn{margin:0;line-height:1.2}.notenav a:first-child{justify-self:start}.notenav a:last-child{justify-self:end}@media (max-width:560px){.notenav{grid-template-columns:1fr;justify-items:center}.notenav a:first-child,.notenav a:last-child{justify-self:center}.notenav span{display:none}}.printhint{font-size:13px;color:var(--muted);margin-top:10px}.note-wrap .btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.note-wrap .btns a.btn{margin:0;line-height:1.2}@media print{nav.top,.pmfoot,.ticker,.printbtn,.btns,.notenav,.note-wrap>a.home,.printhint{display:none !important}body{background:#fff !important;color:#000}@page{margin:16mm 14mm 18mm}main{padding-top:0 !important}@page{@bottom-left{content:"피노 · 유튜브 「비개발자 PM의 AI 노트」 @pm_ainote · 개인 학습용, 재배포 금지";font-family:Pretendard,sans-serif;font-size:8.5pt;color:#8a8a84}@bottom-right{content:"노베이스 10강 원하는 부분 고르기 · " counter(page) " / " counter(pages);font-family:Pretendard,sans-serif;font-size:8.5pt;color:#8a8a84}}.note-wrap h2{margin-top:28px;break-after:avoid;break-inside:avoid}.note-wrap h3{break-after:avoid}.code,figure,.box,table,.keys{break-inside:avoid}a{color:inherit;text-decoration:none}}</style>
+</head>
+<body>
+<nav class="top"><div class="in"><a class="brand" href="../../">피노<span>’</span>s AICE 자료실</a><div class="menu"><a class="yt" href="https://www.youtube.com/@pm_ainote" target="_blank" rel="noopener" aria-label="유튜브 채널 (새 탭)">유튜브 채널 ↗</a><a href="https://aice.study/info/aice/asso" target="_blank" rel="noopener" aria-label="시험 공식 안내 (새 탭, AICE 홈페이지)">시험 공식 안내 ↗</a><a href="../../cram.html">응시 후기 · 벼락치기</a></div></div></nav>
+<main>
+<div class="note-wrap"><a class="home" href="../">← 노베이스 자료</a><div class="eyebrow" style="margin-top:22px">NO-BASE · 10강 개념 정리</div><h1 style="font-size:clamp(40px,6vw,72px);letter-spacing:-.06em;line-height:1.05;margin-top:12px">원하는 부분 고르기</h1><p class="lead">10강 영상에서 배운 내용을 읽기 쉽게 정리했어요. 코드의 결과는 모두 실제로 실행한 값이에요. 인쇄하거나 「PDF로 저장」하면 교재처럼 볼 수 있어요.</p><div class="btns" style="margin-top:20px"><a class="btn yt" href="https://youtu.be/ZrJLyKkuhPI" target="_blank" rel="noopener">10강 영상 보기 ↗</a><a class="btn sub" href="https://colab.research.google.com/github/pm-ainote/aice/blob/main/nobase/notebooks/l10_follow.ipynb" target="_blank" rel="noopener">따라 입력 노트북 ↗</a><a class="btn sub" href="https://colab.research.google.com/github/pm-ainote/aice/blob/main/nobase/notebooks/l10_quiz.ipynb" target="_blank" rel="noopener">확인 문제 노트북 ↗</a><a class="btn sub" href="../">노베이스 자료 목록</a><a class="btn sub printbtn" href="#" onclick="window.print();return false">인쇄 · PDF 저장</a></div><p class="printhint">인쇄 창에서 <b>여백은 「기본값」</b>, 「머리글 및 바닥글」은 끄고 저장하면 쪽마다 여백과 채널 정보가 깔끔하게 들어가요.</p><h2><span class="no">01</span>오늘의 핵심</h2><div class="keys"><div><b>하나</b>컬럼을 여러 개 고를 때는 이름을 <strong>리스트</strong>로 묶어서 대괄호를 두 겹으로 써요.</div>
+<div><b>둘</b><strong>loc</strong>은 이름으로, <strong>iloc</strong>은 자리 번호로 찾아요. 콜론으로 범위를 고를 때 loc은 끝을 포함하고, iloc은 끝을 빼요.</div>
+<div><b>셋</b>조건으로 고를 때는 조건을 <strong>df 뒤의 대괄호 안</strong>에 넣어요. 조건이 두 개면 각각 둥근 괄호로 감싸고 &amp;나 세로 막대로 이어요. 여러 값 중 하나를 찾을 때는 <strong>isin</strong>을 써요.</div></div><div class="box exam"><b>시험에서는</b>공식 샘플의 내비게이션 5번에는 기준 이상인 값이 들어 있는 행을 삭제하는 내용이, 와인 7번에는 특정한 값이 들어 있는 행을 찾아서 그 값을 바꾸는 내용이 나와요. 삭제하든 바꾸든, 먼저 그 행을 골라낼 수 있어야 해요.</div><h2><span class="no">02</span>준비하기</h2><figure><img src="img/l10_s02.webp" alt="준비 셀을 실행하고 파일 읽기"><figcaption>준비 셀을 실행하고 파일 읽기</figcaption></figure>
+<p>따라 입력 노트북 맨 위의 <b>준비 셀</b>을 시프트 엔터로 실행해서 <b>준비 완료</b>라고 나오면, 배달 주문 파일이 코랩 안에 저장된 거예요. 그다음 판다스를 불러오고, 파일을 읽어서 df에 넣어요.</p><div class="code"><pre>import pandas as pd
+df = pd.read_csv(&#x27;delivery.csv&#x27;)</pre><div class="res none">(화면에 아무것도 안 나와요)</div></div><div class="code"><pre>df.head()</pre><div class="res multi">   order_id region     menu  price  distance weather  rider_age  minutes
+0         1   북구    pizza  29000       3.2      비       50.0       33
+1         2   동구   burger  12000       4.9    맑음       24.0       37
+2         3   남구  chicken  23000       5.6    맑음       51.0       39
+3         4   북구    pizza  29000       3.7      비       32.0       41
+4         5   동구  chicken  20000       2.3      비       38.0       27</div><div class="cnote">주문 하나가 가로 한 줄이고, 이런 주문이 모두 100건 들어 있어요. 오늘은 이 다섯 줄을 자주 들여다볼 거예요.</div></div><h2><span class="no">03</span>컬럼 여러 개 고르기</h2><figure><img src="img/l10_s03.webp" alt="대괄호가 두 겹인 이유"><figcaption>대괄호가 두 겹인 이유</figcaption></figure>
+<p>8강에서는 df 뒤의 대괄호 안에 컬럼 이름을 하나 넣어서 컬럼 하나, 즉 Series를 꺼냈어요. 컬럼이 두 개 이상일 때는 이름을 <b>리스트</b>로 묶어서 넣어요. 리스트는 4강에서 배운 것처럼, 여러 값을 대괄호로 묶은 거예요.</p>
+<p>바깥쪽 대괄호는 df에서 꺼내라는 뜻이고, 안쪽 대괄호는 컬럼 이름을 묶은 리스트예요.</p><div class="code"><pre>df[[&#x27;region&#x27;, &#x27;minutes&#x27;]]</pre><div class="res multi">   region  minutes
+0    북구       33
+1    동구       37
+2    남구       39
+3    북구       41
+4    동구       27
+..    ...      ...
+95   동구       27
+96   동구       36
+97   동구       33
+98   서구       32
+99   동구       20
+
+[100 rows x 2 columns]</div><div class="cnote">두 컬럼만 남은 표가 나와요.</div></div><p>안쪽 대괄호를 빠뜨리면 KeyError가 발생해요. 찾는 이름이 없을 때 발생하는 에러예요.</p><div class="code"><pre>df[&#x27;region&#x27;, &#x27;minutes&#x27;]</pre><div class="res err">KeyError: (&#x27;region&#x27;, &#x27;minutes&#x27;)</div><div class="cnote">두 이름이 둥근 괄호 하나로 묶여 있어요. 판다스가 두 이름을 하나로 묶어서, 그런 이름의 컬럼을 찾았기 때문이에요. 안쪽 대괄호를 빠뜨리지 않았는지 확인해 보세요.</div></div><h2><span class="no">04</span>loc: 이름으로 찾기</h2><figure><img src="img/l10_s04.webp" alt="쉼표 앞은 행의 이름, 쉼표 뒤는 컬럼의 이름"><figcaption>쉼표 앞은 행의 이름, 쉼표 뒤는 컬럼의 이름</figcaption></figure>
+<p>어느 행의 어느 컬럼인지 정해서, 원하는 칸의 값을 꺼낼 수 있어요. loc(록)은 위치를 뜻하는 영어 location에서 온 말이고, <b>행의 이름과 컬럼의 이름</b>으로 칸을 찾아요. 행의 이름은 표의 맨 왼쪽에 있는 인덱스예요.</p><div class="code"><pre>df.loc[0, &#x27;menu&#x27;]</pre><div class="res">&#x27;pizza&#x27;</div><div class="cnote">인덱스가 0인 행에서 menu 칸의 값을 꺼냈어요.</div></div><div class="box tip"><b>둥근 괄호를 붙이지 않아요</b>8강에서 배운 shape처럼, loc도 이름 뒤에 둥근 괄호를 붙이지 않아요. 그 대신 대괄호 안에 어느 칸을 꺼낼지 적어 줘요.</div><h2><span class="no">05</span>iloc: 자리 번호로 찾기</h2><figure><img src="img/l10_s05.webp" alt="자리 번호는 행도 컬럼도 0부터 세요"><figcaption>자리 번호는 행도 컬럼도 0부터 세요</figcaption></figure>
+<p>iloc(아이록)의 i는 정수를 뜻하는 영어 integer의 첫 글자예요. 이름이 아니라, 몇 번째인지를 나타내는 <b>자리 번호</b>로 찾아요. 4강에서 배운 것처럼 자리 번호는 0부터 세요. 그래서 세 번째 컬럼인 메뉴의 자리 번호는 2예요.</p><div class="code"><pre>df.iloc[0, 2]</pre><div class="res">&#x27;pizza&#x27;</div><div class="cnote">맨 윗줄의 이름도 0, 자리 번호도 0이라서 loc과 같은 값이 나와요. 행을 골라내고 나면 이름과 자리 번호가 서로 달라져요.</div></div><h2><span class="no">06</span>콜론으로 여러 행 고르기</h2><figure><img src="img/l10_s06.webp" alt="loc 은 끝을 포함하고, iloc 은 끝을 빼요"><figcaption>loc 은 끝을 포함하고, iloc 은 끝을 빼요</figcaption></figure>
+<p>대괄호 안에 쓰는 콜론은 <b>어디부터 어디까지</b>라는 뜻이에요.</p><div class="code"><pre>df.loc[0:2, [&#x27;menu&#x27;, &#x27;price&#x27;]]</pre><div class="res multi">      menu  price
+0    pizza  29000
+1   burger  12000
+2  chicken  23000</div><div class="cnote">콜론 뒤에 적은 2까지 포함해서 세 줄이 나와요.</div></div><div class="code"><pre>df.iloc[0:2]</pre><div class="res multi">   order_id region    menu  price  distance weather  rider_age  minutes
+0         1   북구   pizza  29000       3.2      비       50.0       33
+1         2   동구  burger  12000       4.9    맑음       24.0       37</div><div class="cnote">콜론 뒤에 적은 번호를 빼서 두 줄만 나와요. 컬럼을 적지 않으면 모든 컬럼이 나와요.</div></div><div class="code"><pre>df.iloc[2:5]</pre><div class="res multi">   order_id region     menu  price  distance weather  rider_age  minutes
+2         3   남구  chicken  23000       5.6    맑음       51.0       39
+3         4   북구    pizza  29000       3.7      비       32.0       41
+4         5   동구  chicken  20000       2.3      비       38.0       27</div><div class="cnote">자리 번호 2에서 시작해서 5 바로 앞에서 멈춰요. 그래서 자리 번호가 2, 3, 4인 세 줄이 나와요.</div></div><div class="box tip"><b>콜론 뒤의 숫자는 개수가 아니에요</b>iloc에서 콜론 뒤의 숫자는 <b>그 번호 바로 앞에서 멈추라</b>는 뜻이에요. <code>df.iloc[0:2]</code>는 0부터 시작해서 두 줄이 나오니까 "0부터 2개"처럼 보여요. 하지만 <code>df.iloc[2:5]</code>는 다섯 줄이 아니라 세 줄이에요. 몇 줄인지 알고 싶으면 뒤 숫자에서 앞 숫자를 빼면 돼요. 5에서 2를 빼면 3이에요.</div><table class="nw1"><tr><th></th><th>무엇으로 찾나</th><th>콜론 뒤에 적은 것</th></tr>
+<tr><td><code>loc</code></td><td>이름</td><td>포함해요</td></tr><tr><td><code>iloc</code></td><td>자리 번호</td><td>빼요 (5강에서 배운 range와 같은 방식)</td></tr></table>
+<p>헷갈릴 때는 실행해서 몇 줄이 나왔는지 세어 보면 돼요.</p><h2><span class="no">07</span>조건 만들기</h2><figure><img src="img/l10_s07.webp" alt="행마다 하나씩 물어보고 True 나 False 로 답해요"><figcaption>행마다 하나씩 물어보고 True 나 False 로 답해요</figcaption></figure>
+<p>거리가 5킬로미터 이상인 주문만 보고 싶을 때, 100줄을 눈으로 확인하는 대신 판다스에게 물어봐요. 이상은 3강에서 배운 것처럼 오른쪽이 뾰족한 부등호 바로 뒤에 등호를 붙여요.</p><div class="code"><pre>df[&#x27;distance&#x27;] &gt;= 5</pre><div class="res multi">0     False
+1     False
+2      True
+3     False
+4     False
+      ...  
+95    False
+96    False
+97    False
+98    False
+99    False
+Name: distance, Length: 100, dtype: bool</div><div class="cnote">조건에 맞으면 True, 맞지 않으면 False예요. 맨 위 다섯 줄에서는 거리가 5.6인 세 번째 줄만 True예요.</div></div><p>거리가 비어 있는 행은 5 이상이라고 볼 수 없어서 False가 돼요.</p><h2><span class="no">08</span>조건으로 고르기</h2><figure><img src="img/l10_s08.webp" alt="안쪽은 묻고, 바깥쪽은 골라내요"><figcaption>안쪽은 묻고, 바깥쪽은 골라내요</figcaption></figure>
+<p>조건을 통째로 df 뒤의 대괄호 안에 넣으면 True인 행만 골라내요. 안쪽부터 읽으면 쉬워요. 안쪽에서는 거리가 5 이상인지 행마다 물어보고, 바깥쪽에서는 답이 True인 행만 골라내요.</p><div class="code"><pre>df[df[&#x27;distance&#x27;] &gt;= 5]</pre><div class="res multi">    order_id region     menu  price  distance weather  rider_age  minutes
+2          3   남구  chicken  23000       5.6    맑음       51.0       39
+9         10   동구    pizza  29000       6.0      비       20.0       53
+14        15   동구  chicken  25000       5.9    맑음       39.0       45
+15        16   동구    pizza  25000       5.5    맑음       55.0       43
+24        25   남구  chicken  25000       5.7    맑음       46.0       42
+25        26   남구  chicken  22000       5.0    맑음       35.0       38
+28        29   남구   burger  12000       5.3    맑음       55.0       43
+37        38   서구   burger  14000       5.8      비       21.0       55
+38        39   남구  chicken  24000       6.0    맑음       41.0       38
+39        40   북구  chicken  23000       5.4    맑음       37.0       35
+49        50   동구   burger  13000       5.5      비       48.0       49
+73        74   서구    pizza  27000       5.8    맑음       31.0       41
+74        75   동구    pizza  27000       5.2    맑음       25.0       49
+75        76   남구  chicken  25000       5.1    맑음       28.0       38
+78        79   동구  chicken  25000       5.7    맑음       30.0       42
+82        83   동구  chicken  24000       5.7    맑음       45.0       46
+85        86   남구  chicken  24000       5.1      비       36.0       48</div></div><div class="code"><pre>df[df[&#x27;distance&#x27;] &gt;= 5].shape</pre><div class="res">(17, 8)</div><div class="cnote">전체 100건 중에서 17건을 골라냈어요. 컬럼은 8개 그대로예요.</div></div><h2><span class="no">09</span>고르기 전과 후</h2><figure><img src="img/l10_s09.webp" alt="행을 골라내도 원래의 행 이름이 그대로"><figcaption>행을 골라내도 원래의 행 이름이 그대로</figcaption></figure><div class="code"><pre>result = df[df[&#x27;distance&#x27;] &gt;= 5]
+result.head(3)</pre><div class="res multi">    order_id region     menu  price  distance weather  rider_age  minutes
+2          3   남구  chicken  23000       5.6    맑음       51.0       39
+9         10   동구    pizza  29000       6.0      비       20.0       53
+14        15   동구  chicken  25000       5.9    맑음       39.0       45</div><div class="cnote">인덱스를 보세요. 2 다음에 9가 나오고, 그다음은 14예요. 원래의 행 이름이 그대로 따라왔어요.</div></div><p>골라낸 표의 맨 윗줄은 자리 번호로는 0이지만 이름은 2예요. 그래서 result의 iloc에 0을 넣으면 맨 윗줄이 나오지만, loc에 0을 넣으면 그런 이름이 없어서 KeyError가 발생해요. 번호를 0부터 다시 붙이는 방법은 12강에서 배워요.</p><div class="box tip"><b>원래 표는 그대로예요</b>행을 골라낸다고 해서 원래 표가 바뀌지는 않아요. df에는 100건이 그대로 들어 있어요.</div><h2><span class="no">10</span>조건이 두 개일 때</h2><figure><img src="img/l10_s10.webp" alt="조건을 하나씩 둥근 괄호로 감싸기"><figcaption>조건을 하나씩 둥근 괄호로 감싸기</figcaption></figure>
+<table><tr><th>5강에서 배운 것</th><th>표의 컬럼으로 만든 조건</th><th>뜻</th><th>입력하기</th></tr>
+<tr><td><code>and</code></td><td><code>&amp;</code> (앰퍼샌드)</td><td>두 조건이 모두 맞을 때</td><td>시프트 + 숫자 7</td></tr>
+<tr><td><code>or</code></td><td><code>|</code> (세로 막대)</td><td>하나만 맞아도 될 때</td><td>시프트 + 엔터 키 위의 원화 기호 키</td></tr></table>
+<p>조건은 <b>하나씩 둥근 괄호로 꼭 감싸야</b> 해요. 같은지 물을 때는 3강에서 배운 것처럼 등호를 두 개 써요.</p><div class="code"><pre>df[(df[&#x27;region&#x27;] == &#x27;동구&#x27;) &amp; (df[&#x27;weather&#x27;] == &#x27;비&#x27;)].shape</pre><div class="res">(14, 8)</div><div class="cnote">동구이면서 비가 온 주문은 14건이에요.</div></div><div class="code"><pre>df[(df[&#x27;region&#x27;] == &#x27;동구&#x27;) | (df[&#x27;weather&#x27;] == &#x27;비&#x27;)].shape</pre><div class="res">(55, 8)</div><div class="cnote">둘 중 하나만 맞아도 되니까 55건으로 더 많아요.</div></div><h2><span class="no">11</span>자주 발생하는 에러 두 가지</h2><figure><img src="img/l10_s10b.webp" alt="둥근 괄호와 기호부터 확인하기"><figcaption>둥근 괄호와 기호부터 확인하기</figcaption></figure><p>첫 번째는 둥근 괄호를 모두 빠뜨렸을 때예요.</p><div class="code"><pre>df[df[&#x27;region&#x27;] == &#x27;동구&#x27; &amp; df[&#x27;weather&#x27;] == &#x27;비&#x27;]</pre><div class="res err">TypeError: Cannot perform &#x27;rand_&#x27; with a dtyped [object] array and scalar of type [bool]</div><div class="cnote">파이썬은 앰퍼샌드를 등호 두 개보다 먼저 계산해요. 그래서 동구라는 글자와 날씨 컬럼을 먼저 묶으려다가 에러가 발생해요.</div></div><p>두 번째는 앰퍼샌드 기호 대신 and를 그대로 썼을 때예요. ValueError(밸류 에러)는 종류는 맞지만 값이 알맞지 않을 때 발생하는 에러예요.</p><div class="code"><pre>df[(df[&#x27;region&#x27;] == &#x27;동구&#x27;) and (df[&#x27;weather&#x27;] == &#x27;비&#x27;)]</pre><div class="res err">ValueError: The truth value of a Series is ambiguous. Use a.empty, a.bool(), a.item(), a.any() or a.all().</div><div class="cnote">and 는 True 나 False 하나를 기대하는데, 우리 조건에는 그 답이 100개나 들어 있어요. 참인지 거짓인지 하나로 정할 수 없다는 뜻이에요.</div></div><div class="box warn"><b>에러가 없어도 확인하기</b>괄호를 한쪽만 빠뜨리면, 에러 없이 엉뚱한 결과가 나올 수도 있어요. 조건이 두 개일 때는 괄호 두 쌍과 기호를 꼭 확인해 주세요.</div><h2><span class="no">12</span>isin 으로 여러 값 중 하나 찾기</h2><figure><img src="img/l10_s11.webp" alt="리스트 안에 있는 값인지 물어보기"><figcaption>리스트 안에 있는 값인지 물어보기</figcaption></figure>
+<p>메뉴가 피자이거나 샐러드인 주문처럼, 여러 값 중 하나에 해당하는 행을 고를 때는 isin(이즈인)을 써요. <b>리스트 안에 있는 값인지</b> 물어보는 메서드예요.</p><div class="code"><pre>df[df[&#x27;menu&#x27;].isin([&#x27;pizza&#x27;, &#x27;salad&#x27;])].shape</pre><div class="res">(32, 8)</div><div class="cnote">모두 32건이에요.</div></div><div class="code"><pre>df[df[&#x27;menu&#x27;].isin([&#x27;피자&#x27;, &#x27;샐러드&#x27;])].shape</pre><div class="res">(0, 8)</div><div class="cnote">메뉴를 한글로 넣으면 에러는 발생하지 않지만 한 건도 나오지 않아요. 데이터에는 영어로 적혀 있기 때문이에요.</div></div><div class="box warn"><b>한 건도 나오지 않으면</b>값을 데이터에 적힌 그대로 입력했는지 확인해 보세요.</div><p>와인 7번 문제가 바로 isin과 loc을 함께 써서 값을 바꾸는 문제예요. 값을 바꾸는 방법은 전처리 파트에서 배워요.</p><h2><span class="no">13</span>공식 문서에서 확인하기</h2><figure><img src="img/l10_s12.webp" alt="API reference → DataFrame → loc (2026년 12월 기준)"><figcaption>API reference → DataFrame → loc (2026년 12월 기준)</figcaption></figure>
+<p>주소창에 <code>pandas.pydata.org/docs</code> 를 입력해서 열어요. 맨 위 메뉴에서 API reference 를 누르고, DataFrame 을 누른 다음, 목록에서 loc 을 찾아 눌러요. 이름 뒤에 둥근 괄호가 없는 것을 확인할 수 있어요.</p>
+<p>조금 아래의 Warning(워닝)이라고 적힌 주의 상자에는, 시작과 끝을 모두 포함한다는 내용이 적혀 있어요. 헷갈릴 때는 여기에서 확인하면 돼요.</p><h2><span class="no">14</span>직접 작성하는 순서</h2><figure><img src="img/l10_s14.webp" alt="조건 → df 의 대괄호 → 이름"><figcaption>조건 → df 의 대괄호 → 이름</figcaption></figure>
+<p>코드를 처음부터 직접 작성하는 문제도 있으니까, 순서를 정해 두면 좋아요. 걸린 시간이 40분 이상인 주문만 골라서 answer에 저장하는 문제라면 이렇게 해요.</p>
+<ul><li>먼저 조건을 만들어요. 걸린 시간인 minutes 컬럼이 40 이상인지 물어봐요.</li><li>이 조건을 df 뒤의 대괄호 안에 넣어요.</li><li>맨 앞에 answer와 등호를 붙여서 저장해요.</li></ul><div class="code"><pre>answer = df[df[&#x27;minutes&#x27;] &gt;= 40]
+answer.shape</pre><div class="res">(22, 8)</div><div class="cnote">전체 100건 중에서 22건을 골라냈어요.</div></div><div class="box tip"><b>답안 확인 습관</b>부등호가 문제의 이상과 맞는지, 변수 이름이 문제와 같은지 확인해 주세요.</div><h2><span class="no">15</span>스스로 확인하기</h2><ul><li>df.iloc[0:3] 을 실행하면 행이 몇 줄 나올까요? (정답: 세 줄. iloc은 콜론 뒤에 적은 번호를 빼요)</li>
+<li>가격이 20000원 이상이면서 날씨가 맑음인 주문을 고를 때, 두 조건 사이에 들어가는 기호는? (정답: &amp;. 두 조건이 모두 맞아야 해요)</li></ul><nav class="notenav"><a class="btn sub" href="l09.html">← 9강 정리 노트</a><a class="btn" href="../">노베이스 자료 목록</a><span></span></nav></div>
+</main>
+<style id="pmfoot-css">.pmfoot{border-top:1px solid #1718172b;margin-top:64px;font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif}.pmfoot .in{max-width:1180px;margin:0 auto;padding:22px 6% 34px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;font-size:12.5px;color:#5d5f58}.pmfoot a{color:inherit;text-decoration:underline;text-underline-offset:3px}@media (prefers-color-scheme:dark){.pmfoot{border-color:#f3f0e930}.pmfoot .in{color:#a9aba3}}</style><footer class="pmfoot"><div class="in"><span>피노’s AICE 자료실 · 개인이 만든 비공식 학습 자료</span><a href="../../privacy.html">개인정보처리방침</a></div></footer>
+</body>
+</html>
